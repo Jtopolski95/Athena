@@ -1,7 +1,8 @@
 fastapi
 uvicorn
-pydantic
+pydantic>=2
+pydantic-settings
 python-dotenv
 chromadb
 pytest
-asyncio
+httpx

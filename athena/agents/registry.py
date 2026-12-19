@@ -1,6 +1,7 @@
 from typing import Any, Dict
 
 from agents.base_agent import BaseAgent
+from agents.library_agent import LibraryAgent
 from core.orchestrator import Orchestrator
 
 
@@ -22,4 +23,7 @@ def register_agents(orchestrator: Orchestrator) -> None:
 
     orchestrator.register_agent("calendar_event", calendar_agent.handle_event)
     orchestrator.register_agent("health_event", health_agent.handle_event)
+
+    library_agent = LibraryAgent(name="library")
+    orchestrator.register_agent("library_question", library_agent.handle_event)
 
