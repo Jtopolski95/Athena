@@ -6,8 +6,8 @@ from pydantic import BaseModel
 
 from core.orchestrator import Orchestrator, get_orchestrator
 from memory.memory_system import get_memory_system
-from agents.library_agent import get_brain
-from brain_client import BrainError
+from agents.library_agent import get_hephaestus
+from hephaestus_client import HephaestusError
 
 
 router = APIRouter()
@@ -43,10 +43,10 @@ class AskPayload(BaseModel):
 
 @router.post("/ask")
 async def ask(body: AskPayload):
-    """Ask the local Qwen brain; answers come from the offline library with numbered sources."""
+    """Ask Hephaestus (local Qwen); answers come from the offline library with numbered sources."""
     try:
-        result = await asyncio.to_thread(get_brain().ask, body.question, body.sources, body.use_library)
-    except BrainError as e:
+        result = await asyncio.to_thread(get_hephaestus().ask, body.question, body.sources, body.use_library)
+    except HephaestusError as e:
         raise HTTPException(status_code=503, detail=str(e))
     get_memory_system().record_event({"type": "library_answer", "payload": {
         "question": body.question, "answer": result["answer"],

@@ -11,11 +11,11 @@ class Settings(BaseSettings):
     log_level: str = "info"
     data_path: Path = Path("./data")
 
-    # Local Brain gateway (shared offline Qwen + Prepper Library / Maps / Kiwix).
-    # The key is read from %USERPROFILE%\LocalAI\keys\athena.key unless ATHENA_BRAIN_KEY is set.
-    brain_url: str = "http://127.0.0.1:8800"
-    brain_project: str = "athena"
-    brain_key: str = ""
+    # Hephaestus gateway (shared offline Qwen + Prepper Library / Maps / Kiwix).
+    # The key is read from %USERPROFILE%\Hephaestus\keys\athena.key unless ATHENA_HEPHAESTUS_KEY is set.
+    hephaestus_url: str = "http://127.0.0.1:8800"
+    hephaestus_project: str = "athena"
+    hephaestus_key: str = ""
 
 
 @lru_cache
